@@ -244,32 +244,32 @@
     {
       "name": "Indicator",
       "logo": "/kiloverse/media/indicator.svg",
-      "url": "https://indicator.media/"
+      "url": "https://indicator.media/kiloverse"
     },
     {
       "name": "15min",
       "logo": "/kiloverse/media/15min.png",
-      "url": "https://www.15min.lt/"
+      "url": "https://www.15min.lt/verslas/naujiena/bendroves/netikri-gydytojai-ir-apgaulingi-pazadai-tamsioji-kilo-sekmes-puse-663-2817948"
     },
     {
       "name": "Le Monde",
       "logo": "/kiloverse/media/lemonde.svg",
-      "url": "https://www.lemonde.fr/"
+      "url": "https://www.lemonde.fr/pixels/article/2026/12/01/top-5-des-supplements-pour-perdre-18-kg-derriere-les-publicites-minceur-omnipresentes-sur-internet-les-pratiques-douteuses-d-une-entreprise-lituanienne_6817146_4408996.html"
     },
     {
       "name": "NDR",
       "logo": "/kiloverse/media/ndr.svg",
-      "url": "https://www.ndr.de/"
+      "url": "https://www.tagesschau.de/investigativ/ndr/fake-aerzte-100.html"
     },
     {
       "name": "Maldita",
       "logo": "/kiloverse/media/maldita.svg",
-      "url": "https://maldita.es/"
+      "url": "https://maldita.es/investigaciones/20261201/anuncios-espanol-medicos-falsos-facebook"
     },
     {
       "name": "Facta",
       "logo": "/kiloverse/media/facta.svg",
-      "url": "https://facta.news/"
+      "url": "https://www.facta.news/articoli/falsi-medici-disinformazione-sanitaria-kilo"
     }
   ],
   "featuredLab": {
