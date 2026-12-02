@@ -3,6 +3,7 @@
   "ref": "BS-KV-001",
   "date": "November 2026",
   "title": "Into the Kiloverse",
+  "shareImage": {"src": "/kiloverse/media/og-kiloverse.gif", "width": 760, "height": 400, "alt": "The Kiloverse network of companies, websites and ad records drawn as a force diagram"},
   "summary": "Kilo grupė is a Lithuanian company that sells health apps and supplements. We mapped 49 companies, 163 websites and 77 apps around it, and collected 43,142 ads from seven of its network's Facebook pages, many of which feature doctors we could not find.",
   "fundedBy": {
     "label": "Sponsored by",

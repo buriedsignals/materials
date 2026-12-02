@@ -47,6 +47,63 @@ const redirectDocument = (target) => `<!doctype html>
 </html>
 `;
 
+const siteOrigin = "https://materials.buriedsignals.com";
+
+const escapeAttribute = (value) => String(value)
+  .replaceAll("&", "&amp;")
+  .replaceAll('"', "&quot;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;");
+
+const imageTypes = {".gif": "image/gif", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp"};
+
+// Link previews are built by crawlers that do not run JavaScript, so each
+// project page carries its own title, description and share image in static HTML.
+// The title and description match what src/investigation-page.js sets at runtime.
+const projectDocument = (manifest) => {
+  const title = `Investigation Companion — ${manifest.title} | Buried Signals`;
+  const description = `Transparency package for ${manifest.title}. Sources, methodology, AI disclosure, and downloadable data.`;
+  const url = `${siteOrigin}/${manifest.id}/`;
+  const meta = [
+    `<link rel="canonical" href="${url}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="Buried Signals">`,
+    `<meta property="og:title" content="${escapeAttribute(title)}">`,
+    `<meta property="og:description" content="${escapeAttribute(description)}">`,
+    `<meta property="og:url" content="${url}">`,
+  ];
+  const image = manifest.shareImage;
+  if (image) {
+    const imageUrl = `${siteOrigin}${image.src}`;
+    const extension = image.src.slice(image.src.lastIndexOf(".")).toLowerCase();
+    meta.push(
+      `<meta property="og:image" content="${imageUrl}">`,
+      `<meta property="og:image:type" content="${imageTypes[extension]}">`,
+      `<meta property="og:image:width" content="${image.width}">`,
+      `<meta property="og:image:height" content="${image.height}">`,
+      `<meta property="og:image:alt" content="${escapeAttribute(image.alt)}">`,
+      `<meta name="twitter:card" content="summary_large_image">`,
+      `<meta name="twitter:image" content="${imageUrl}">`,
+      `<meta name="twitter:image:alt" content="${escapeAttribute(image.alt)}">`,
+    );
+  } else {
+    meta.push(`<meta name="twitter:card" content="summary">`);
+  }
+  meta.push(
+    `<meta name="twitter:title" content="${escapeAttribute(title)}">`,
+    `<meta name="twitter:description" content="${escapeAttribute(description)}">`,
+  );
+
+  const page = shell
+    .replace(/<title>[^<]*<\/title>/, `<title>${escapeAttribute(title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttribute(description)}">`)
+    .replace("</head>", `  ${meta.join("\n  ")}\n</head>`);
+  if (!page.includes(`og:url" content="${url}"`) || !page.includes(`<title>${escapeAttribute(title)}</title>`)) {
+    throw new Error(`Could not write share metadata for "${manifest.id}"`);
+  }
+  return page;
+};
+
 const writeRedirect = (relativePath, target) => {
   const destination = resolve(distRoot, relativePath);
   mkdirSync(destination, {recursive: true});
@@ -71,7 +128,10 @@ for (const slug of projectDirectories) {
   const published = resolve(distRoot, slug);
   mkdirSync(published, {recursive: true});
   cpSync(manifestPath, resolve(published, "project.json"));
-  writeFileSync(resolve(published, "index.html"), shell);
+  if (manifest.shareImage && !existsSync(resolve(source, manifest.shareImage.src.replace(`/${slug}/`, "")))) {
+    throw new Error(`Share image for "${slug}" not found: ${manifest.shareImage.src}`);
+  }
+  writeFileSync(resolve(published, "index.html"), projectDocument(manifest));
 
   for (const directory of ["data", "geo", "media"]) {
     copyDirectory(resolve(source, directory), resolve(published, directory));
