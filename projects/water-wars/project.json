@@ -3,6 +3,7 @@
   "ref": "BS-WW-001",
   "date": "July 2026",
   "title": "Water Wars",
+  "shareImage": {"src": "/water-wars/media/og-water-wars.jpg", "width": 1280, "height": 720, "alt": "Water Wars title card: a Chinese and an Indian soldier either side of a dam on a Himalayan river"},
   "summary": "Sources, methodology, AI disclosure and reusable animation tools for the Buried Signals Water Wars video. Additional context and source notes are provided below.",
   "collaborators": [
     { "name": "Buried Signals" }
